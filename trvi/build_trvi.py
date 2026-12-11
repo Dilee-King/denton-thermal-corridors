@@ -1,6 +1,5 @@
-"""Build the Denton Thermal Risk Vulnerability Index from 110 census block groups.
+"""Build the Denton Thermal Risk Vulnerability Index.
 
-Usage: python build_trvi.py indicators.csv scores.csv [--places places.csv --blocks blocks.csv]
 Use one row per bg_geoid (12 digits) with the fields in DIRECTIONS. Supply shares
 as fractions and population_age_25_plus as a count. The five PLACES fields can
 be supplied as harmonized fractions or calculated from the two optional files.
