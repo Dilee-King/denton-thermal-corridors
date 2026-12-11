@@ -127,7 +127,7 @@ class Context:
 
 
 def fit_nested(data):
-    """Construct cross-fitted training predictors and tune only within the outer training pool."""
+    """Cross-fit residuals and select the monthly mapping model using three folds of 5 km blocks."""
     pool = data.indices
     splits = balanced_folds(data.rows.block_5km.to_numpy(), 3, SEED+31)
     part = [pool[splits == i] for i in range(3)]

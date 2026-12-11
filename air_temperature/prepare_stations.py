@@ -1,14 +1,17 @@
-"""Screen Weather Underground observations and prepare monthly station temperatures.
+"""Prepare monthly mean air temperature from personal weather station observations.
 
-Station roster CSV: station_id,latitude,longitude (WGS84). For each station use
-OBSERVATIONS/<station_id>/*.csv with native Premium fields UTC Time and Temperature (C)
-or Temperature (F), or timestamp_utc,temperature_C[,source_priority]. Lower priorities
-win within each quarter-hour (Premium 1, historical tables 2, current tables 3,
-other archived readings 4). Times must be UTC. Numbered priorities apply before
-selecting the earliest finite reading. Use the full regional station roster.
+Input data
+----------
+Provide the full regional station roster as a CSV with one row per station_id
+and WGS84 coordinates in latitude and longitude.
 
-Station network: https://www.wunderground.com/pws/overview
-Historical CSV access: https://www.wunderground.com/subscribe
+Place observation CSVs in <observations>/<station_id>/. Use timestamp_utc for
+observation time and temperature_C for air temperature in degrees Celsius.
+Within each 15-minute interval, the lowest source_priority (1 to 4, default 1)
+takes precedence. Ties are resolved by the earliest valid observation time.
+
+Weather Underground PWS network
+https://www.wunderground.com/pws/overview
 """
 import argparse
 from pathlib import Path
