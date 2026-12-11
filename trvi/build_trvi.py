@@ -4,9 +4,6 @@ Start with cleaned ACS block-group indicators and cleaned CDC PLACES tract estim
 for the 31 indicators selected in Supplementary Section S4. The script joins the
 tables, prepares the indicators for PCA, and scales PC1 to a 0-100 index.
 
-ACS: one row per bg_geoid, shares as fractions, population_age_25_plus as a count.
-PLACES: five prevalence fields in percent, keyed by the ACS tract_geoid. For an
-earlier tract geography, use places_tract_geoid and supply the block crosswalk.
 """
 
 import argparse
