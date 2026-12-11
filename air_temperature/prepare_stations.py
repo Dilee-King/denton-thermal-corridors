@@ -3,7 +3,8 @@
 Input data
 ----------
 Provide the full regional station roster as a CSV with one row per station_id
-and WGS84 coordinates in latitude and longitude.
+and WGS84 coordinates in latitude and longitude. Include site_group to use
+preassigned station groups. Otherwise, stations are grouped by 100 m cell.
 
 Place observation CSVs in <observations>/<station_id>/. Use timestamp_utc for
 observation time and temperature_C for air temperature in degrees Celsius.
@@ -102,7 +103,7 @@ def main():
     parser.add_argument("--observations", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    roster = pd.read_csv(args.roster, dtype={"station_id": str})
+    roster = pd.read_csv(args.roster, dtype={"station_id": str, "site_group": str})
     if roster.station_id.isna().any() or not roster.station_id.is_unique:
         raise ValueError("Roster must contain one row per station ID")
     geometry = station_geometry(roster)

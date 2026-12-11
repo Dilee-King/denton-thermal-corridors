@@ -6,7 +6,7 @@ These scripts produce 100 m maps of monthly mean near-surface air temperature (�
 
 Supply the following inputs locally. The repository contains code only.
 
-- **Station roster** — Use the full regional roster in `roster.csv`, with one row per `station_id` and WGS84 coordinates in `latitude` and `longitude`.
+- **Station roster** — Use the full regional roster in `roster.csv`, with one row per `station_id` and WGS84 coordinates in `latitude` and `longitude`. To preserve the study's site groups, supply the `site_group` label for each station. Stations in the same 100 m cell must share a label. If the column is omitted, the script groups stations by 100 m cell and the resulting fold assignments may differ from those in the study.
 - **Observations** — Place [Weather Underground PWS](https://www.wunderground.com/pws/overview) CSVs in `observations/<station_id>/`. Use `timestamp_utc` and `temperature_C`. Within each 15-minute interval, the lowest optional `source_priority` (1–4, default 1) takes precedence, followed by the earliest valid reading. Include November 2023 and December 2024 where available for continuity checks at the study boundaries.
 - **Predictors** — Supply one eight-band GeoTIFF per month in `predictors/`, named `Denton_predictors_YYYY-MM_100m.tif`. Match the band descriptions and order in `FEATURES` and the grid returned by `grid(100)` in [station_grid.py](station_grid.py) (EPSG:32138, 524 rows × 539 columns).
 

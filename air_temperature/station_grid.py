@@ -37,34 +37,31 @@ def balanced_folds(groups, nfolds, seed):
 
 
 def station_geometry(roster):
-    df = roster[["station_id", "latitude", "longitude"]].sort_values("station_id").reset_index(drop=True).copy()
+    """Locate stations on the 100 m grid and preserve supplied site groups."""
+    columns = ["station_id", "latitude", "longitude"]
+    if "site_group" in roster:
+        columns.append("site_group")
+    df = roster[columns].sort_values("station_id").reset_index(drop=True).copy()
     df["x_m"], df["y_m"] = Transformer.from_crs(4326, CRS, always_xy=True).transform(df.longitude, df.latitude)
     if not (df.x_m.between(WEST, EAST, inclusive="left") & df.y_m.between(SOUTH, NORTH, inclusive="right")).all():
-        raise ValueError("A roster station is outside the original footprint")
-    parents = np.arange(len(df))
-
-    def find(i):
-        while parents[i] != i:
-            parents[i] = parents[parents[i]]
-            i = parents[i]
-        return i
-
-    # Link IDs that occupy the same cell on either original training grid.
-    for scale in [70, 100]:
-        row = np.floor((NORTH - df.y_m.to_numpy()) / scale).astype(int)
-        col = np.floor((df.x_m.to_numpy() - WEST) / scale).astype(int)
-        df[f"row_{scale}"], df[f"col_{scale}"] = row, col
-        first = {}
-        for i, cell in enumerate(row * grid(scale)[0][1] + col):
-            earlier = first.setdefault(int(cell), i)
-            parents[find(i)] = find(earlier)
-    df["site_group"] = [df.station_id.iat[find(i)] for i in range(len(df))]
+        raise ValueError("A roster station is outside the mapping domain")
+    df["row_100"] = np.floor((NORTH - df.y_m) / 100).astype(int)
+    df["col_100"] = np.floor((df.x_m - WEST) / 100).astype(int)
+    cells = ["row_100", "col_100"]
+    if "site_group" not in df:
+        df["site_group"] = df.groupby(cells)["station_id"].transform("first")
+    else:
+        labels = df["site_group"].astype("string").str.strip()
+        if labels.isna().any() or labels.eq("").any():
+            raise ValueError("Provide a site_group for every station or omit the column")
+        df["site_group"] = labels.astype(str)
+        if (df.groupby(cells)["site_group"].nunique() > 1).any():
+            raise ValueError("Stations sharing a 100 m cell must have the same site_group")
     group_xy = df.groupby("site_group")[["x_m", "y_m"]].transform("mean")
     bx = np.floor((group_xy.x_m - WEST) / 5000).astype(int)
     by = np.floor((NORTH - group_xy.y_m) / 5000).astype(int)
     df["block_5km"] = bx * 100 + by
     df["station_fold"] = balanced_folds(df.site_group, 5, SEED)
     df["block_fold"] = balanced_folds(df.block_5km, 5, SEED + 1)
-    for size in [70, 100]:
-        assert (df.groupby([f"row_{size}", f"col_{size}"])[["station_fold", "block_fold"]].nunique() == 1).all().all()
+    assert (df.groupby("site_group")[["station_fold", "block_fold"]].nunique() == 1).all().all()
     return df
