@@ -15,4 +15,4 @@ paths:
 model:
   spatial_block_m: 5000
   inner_folds: 3             # Cross-fitting requires at least three folds.
-  random_seed: 20261122
+  random_seed: 42

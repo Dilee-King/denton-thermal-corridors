@@ -41,7 +41,7 @@ Copy [config.example.yaml](config.example.yaml) to `config.yaml` in the reposito
 
 Leave `study.bounds` empty (`null`) to use the full raster. If the last row or column represents partial cells, supply `[west, south, east, north]` in grid coordinates. The west and north edges must match the raster.
 
-The defaults use 5,000 m spatial blocks and three folds. Adjust `spatial_block_m`, `inner_folds` (at least three) and `random_seed` under `model`. Each training subset needs at least 25 screened station records and enough distinct locations to fit a variogram. With three folds, this minimum applies within each individual fold.
+The defaults use 5,000 m spatial blocks, three folds and a random seed of `42`. Adjust `spatial_block_m`, `inner_folds` (at least three) and `random_seed` under `model`. Keep the same seed when repeating an analysis because it affects spatial fold assignments. Each training subset needs at least 25 screened station records and enough distinct locations to fit a variogram. With three folds, this minimum applies within each individual fold.
 
 ## Usage
 

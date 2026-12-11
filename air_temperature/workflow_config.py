@@ -21,7 +21,7 @@ class Config:
     output: Path
     spatial_block_m: float = 5000.0
     inner_folds: int = 3
-    random_seed: int = 20261122
+    random_seed: int = 42
     bounds: tuple[float, float, float, float] | None = None
 
 
