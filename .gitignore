@@ -1,0 +1,9 @@
+# Local workflow settings, station files and maps
+/config.yaml
+/data/
+/output/
+/air_temperature/config.yaml
+/air_temperature/data/
+/air_temperature/output/
+__pycache__/
+*.py[cod]

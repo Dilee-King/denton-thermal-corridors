@@ -1,0 +1,18 @@
+# Copy to config.yaml and replace the three study placeholders.
+study:
+  start_month: "YYYY-MM"
+  end_month: "YYYY-MM"        # Inclusive
+  timezone: "<Area/Location>" # IANA time zone for local monthly means
+  bounds: null               # Optional [west, south, east, north] in the predictor CRS
+
+# Relative paths use the directory containing this file.
+paths:
+  station_roster: "./data/stations.csv"
+  observations: "./data/observations"
+  predictors: "./data/predictors"
+  output: "./output"
+
+model:
+  spatial_block_m: 5000
+  inner_folds: 3             # Cross-fitting requires at least three folds.
+  random_seed: 20261122
